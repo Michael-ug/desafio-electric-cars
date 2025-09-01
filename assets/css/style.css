@@ -1,0 +1,134 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+menu {
+    grid-area: menu;
+    background-color: darkgrey;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 15px;
+    font-size: 20px;
+
+}
+menu div{
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    padding-left: 10px;
+}
+menu div i {
+    padding: 0px 10px;
+}
+.lista {
+    display:none;
+    flex-direction: column;
+}
+.barra-busqueda {
+    grid-area: barra;
+    background-color: lightgray;
+    align-items: center;
+    padding: 10px 30px;
+    text-align: center;
+}
+.barra {
+    padding: 5px 100px;
+}
+.seccion-principal {
+    grid-area: principal;
+    display: grid;
+
+}
+.cards {
+    overflow-y: scroll;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+    object-fit: cover;
+    padding: 10px;
+    margin: 10px;
+}
+.card img {
+    border-radius: 10%;
+    margin: 20px;
+}
+.card p {
+    margin: 10px;
+}
+.boton {
+    background-color: skyblue;
+    padding: 9px 15px;
+    border: 0.5px solid white;
+    border-radius: 10%;
+}
+.numeros {
+    display: flex;
+    justify-content: center;
+    margin: 20px;;
+}
+.nume {
+    border: 1px solid lightgray;
+    padding: 10px;
+}
+.footer {
+    grid-area: footer;
+    text-align: center;
+    background-color: grey;
+    padding: 10px;
+}
+.container {
+    display: grid;
+    height: 100vh;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 
+    "menu"
+    "barra"
+    "principal"
+    "footer";
+}
+@media (min-width: 576px){
+    .container {
+        display: grid;
+        grid-template-columns: 12rem 1fr;
+        grid-template-areas:  
+        "menu barra"
+        "menu principal"
+        "menu principal"
+        "footer principal";
+    }
+    menu{
+        justify-content: center;
+        display: block;
+    }
+    .lineas{
+        display: none;
+    }
+    .lista{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 0px;
+        font-size: 19px;
+    }
+    .lista p {
+        margin-top: 10px;
+    }
+    .barra {
+        padding: 5px 47%;
+    }
+    .cards{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+    .numeros {
+        align-items: center;
+    }
+}
